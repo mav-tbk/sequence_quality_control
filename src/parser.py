@@ -44,10 +44,10 @@ def parse_fasta(url):
 
     response.raise_for_status()
 
-    with open("orchid.fasta", "w") as f:
+    with open("../data/orchid.fasta", "w") as f:
         f.write(response.text)
 
-    for record in SeqIO.parse("orchid.fasta", "fasta"):
+    for record in SeqIO.parse("../data/orchid.fasta", "fasta"):
         print(calculate_n_and_gc(record.seq))
 
 
