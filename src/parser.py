@@ -3,7 +3,8 @@
 
 import requests
 from Bio import SeqIO
-
+from io import StringIO
+from pathlib import Path
 
 #returns the ratio of G and C bases in the sequence and the absolute amount of N
 #where N is a "wildcard" following IUPAC codes
@@ -36,7 +37,7 @@ def calculate_n_and_gc(sequence):
 
 
 #reads fasta file, saves it locally and calls GC ratio / amount N function on each seq
-def parse_fasta(url):
+def write_fasta(url):
 
     var_url = url
 
@@ -47,10 +48,23 @@ def parse_fasta(url):
     with open("../data/orchid.fasta", "w") as f:
         f.write(response.text)
 
-    for record in SeqIO.parse("../data/orchid.fasta", "fasta"):
-        print(calculate_n_and_gc(record.seq))
+
+def parse_fasta_text(text :str):
+    records = []
+    for record in SeqIO.parse(StringIO(text), "fasta"):
+        gc,n = calculate_n_and_gc(record.seq)
+
+        records.append({
+            "id": record.id,
+            "description": record.description,
+            "length": len(record.seq),
+            "gc": gc,
+            "n": n,
+        })
+
+    return records
+
+def parse_fasta(path : Path):
+    return None #später noch fertig schreiben
 
 
-
-#using sample fasta from biopython github repo
-parse_fasta("https://raw.githubusercontent.com/biopython/biopython/refs/heads/master/Doc/examples/ls_orchid.fasta")
