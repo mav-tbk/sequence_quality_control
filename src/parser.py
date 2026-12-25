@@ -65,6 +65,6 @@ def parse_fasta_text(text :str):
     return records
 
 def parse_fasta(path : Path):
-    return None #später noch fertig schreiben
+    return None #finish later
 
 
