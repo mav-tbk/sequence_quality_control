@@ -1,1 +1,1 @@
-# sequence_quality_control
+# streamlit-sequence-gc-anaylzer
