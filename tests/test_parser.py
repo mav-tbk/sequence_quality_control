@@ -13,6 +13,7 @@ def test_parse_fasta_text():
     records = parse_fasta_text(fasta_test)
 
     assert records[0]["id"] == "seq_01_baseline_orchid"
+    assert records[0]["description"] == "seq_01_baseline_orchid synthetic test contig 1"
     assert records[0]["length"] == 12
     assert records[0]["n"] == 1
     assert records[0]["gc"] == 0.5
